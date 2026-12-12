@@ -18,11 +18,11 @@ Weekly NFL fantasy projections built from sportsbook player props, shown in a Sh
 ## Method
 
 1. **Pull props** for each game from The Odds API (FanDuel for most markets, DraftKings for QB interceptions).
-2. **Remove the vig.** Convert American odds to implied probabilities, then normalize each over/under pair so it sums to 1.
-3. **Convert lines to means.** A posted line is closer to a median than a mean, and yardage is right-skewed. For yardage props, fit a gamma distribution and solve for the mean that makes P(over the line) match the de-vigged probability. For count props (receptions, passing TDs, interceptions), do the same with a Poisson.
-4. **Anytime TD to expected TDs.** The market gives P(at least one TD). Under a Poisson, expected TDs = -log(1 - p).
-5. **Score.** Expected stats go through the scoring formula (0.04 per passing yard, 4 per passing TD, -2 per INT, 0.1 per rush or receiving yard, 6 per TD, and 0, 0.5, or 1 per reception).
-6. **Snapshot every week.** Historical props are not available afterward, so each pull is saved with a timestamp for later backtesting.
+2. **Remove the vig** I convert American odds to implied probabilities, then normalize each over/under pair so it sums to 1.
+3. **Convert lines to means** A posted line is closer to a median than a mean, and yardage is right-skewed. For yardage props, I fit a gamma distribution and solve for the mean that makes P(over the line) match the de-vigged probability. For count props (receptions, passing TDs, interceptions), I do the same with a Poisson.
+4. **Anytime TD to expected TDs** The market gives P(at least one TD). Under a Poisson, expected TDs = -log(1 - p).
+5. **Score** Expected stats go through the scoring formula (0.04 per passing yard, 4 per passing TD, -2 per INT, 0.1 per rush or receiving yard, 6 per TD. (and 0, 0.5, or 1 per reception for standard, Half PPR, and PPR).
+6. **Snapshot every week** Historical props are not available afterward, so each pull is saved with a timestamp for later backtesting.
 
 ## Known limitations
 
@@ -58,4 +58,4 @@ The free Odds API plan allows 500 credits per month. A full slate costs about 90
 
 Raw props and scraped projections are not included in this repo. They come from third-party sources with their own terms. Check those terms before redistributing any data.
 
-NOT BETTING ADVICE!!
+THIS IS NOT BETTING ADVICE!!
